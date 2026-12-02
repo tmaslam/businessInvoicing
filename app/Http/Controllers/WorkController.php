@@ -81,7 +81,7 @@ class WorkController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
-        $seeAll = $user->hasRole('admin', 'qa');
+        $seeAll = $user->hasRole('admin', 'qa', 'csr');
 
         $orders = Order::query()
             ->join('Customers', 'Customers.Customer_ID', '=', 'Orders.Customer_ID')
@@ -105,7 +105,7 @@ class WorkController extends Controller
         return view('work.index', [
             'orders' => $orders,
             'todayCount' => $todayCount,
-            'canEditStitches' => $user->hasRole('admin', 'qa'),
+            'canEditStitches' => $user->hasRole('admin', 'qa', 'csr'),
             'showCustomer' => $user->isAdmin(),
             'prefixes' => config('binvoice.designer_prefixes'),
         ]);

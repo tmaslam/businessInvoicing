@@ -19,7 +19,7 @@
                 <input name="design" class="form-control form-control-sm" value="{{ request('design') }}" placeholder="Search designs…">
             </div>
         </div>
-        @if(auth()->user()->hasRole('admin', 'qa'))
+        @if(auth()->user()->hasRole('admin', 'qa', 'csr'))
             <div style="width:150px">
                 <label class="form-label">Designer ID</label>
                 <input name="designer" type="number" class="form-control form-control-sm" value="{{ request('designer') }}">

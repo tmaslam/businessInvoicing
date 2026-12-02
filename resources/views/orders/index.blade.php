@@ -6,6 +6,7 @@
 @endsection
 @section('content')
 @php($isAdmin = auth()->user()->isAdmin())
+@php($canDelete = auth()->user()->hasRole('admin', 'csr'))
 @php($filtered = (bool) array_filter($filters))
 <div class="card">
     <form method="GET" class="filter-bar">
@@ -73,10 +74,12 @@
                         <div class="row-actions">
                             <a class="act act-primary" title="View" href="{{ route('orders.show', $o->Order_ID) }}"><i class="bi bi-eye"></i></a>
                             <a class="act act-primary" title="Edit" href="{{ route('orders.edit', $o->Order_ID) }}"><i class="bi bi-pencil"></i></a>
-                            <form method="POST" action="{{ route('orders.destroy', $o->Order_ID) }}" data-confirm="Order #{{ $o->Order_ID }} ({{ $o->Design_Name }}) will be deleted." data-title="Delete order?" data-ok="Delete">
-                                @csrf @method('DELETE')
-                                <button class="act act-danger" title="Delete"><i class="bi bi-trash"></i></button>
-                            </form>
+                            @if($canDelete)
+                                <form method="POST" action="{{ route('orders.destroy', $o->Order_ID) }}" data-confirm="Order #{{ $o->Order_ID }} ({{ $o->Design_Name }}) will be deleted." data-title="Delete order?" data-ok="Delete">
+                                    @csrf @method('DELETE')
+                                    <button class="act act-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                                </form>
+                            @endif
                         </div>
                     </td>
                 </tr>
