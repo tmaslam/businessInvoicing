@@ -88,6 +88,7 @@
                 if (value === '0') { location.reload(); return; }
                 cell.dataset.original = value;
                 cell.blur();
+                cell.closest('tr').classList.add('row-updated');
                 cell.classList.add('saved');
                 setTimeout(() => cell.classList.remove('saved'), 1400);
                 toast(res.message || 'Saved');

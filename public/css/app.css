@@ -26,7 +26,7 @@
     --bi-nav-text: #334155;
     --bi-nav-hover-bg: #f1f5f9;
 
-    --bi-success: #047857;  --bi-success-soft: #e7f7ef;
+    --bi-success: #047857;  --bi-success-soft: #e7f7ef;  --bi-updated-row: #c9f2d9;
     --bi-warning: #b45309;  --bi-warning-soft: #fdf3e1;
     --bi-danger: #be123c;   --bi-danger-soft: #fdecef;
     --bi-info: #0369a1;     --bi-info-soft: #e6f4fb;
@@ -74,7 +74,7 @@
     --bi-nav-text: #cbd5e1;
     --bi-nav-hover-bg: rgba(148, 163, 184, .1);
 
-    --bi-success: #34d399;  --bi-success-soft: rgba(52, 211, 153, .13);
+    --bi-success: #34d399;  --bi-success-soft: rgba(52, 211, 153, .13);  --bi-updated-row: rgba(52, 211, 153, .26);
     --bi-warning: #fbbf24;  --bi-warning-soft: rgba(251, 191, 36, .13);
     --bi-danger: #fb7185;   --bi-danger-soft: rgba(251, 113, 133, .13);
     --bi-info: #38bdf8;     --bi-info-soft: rgba(56, 189, 248, .13);
@@ -296,6 +296,9 @@ td[contenteditable="true"] {
 }
 td[contenteditable="true"]:focus { outline: 2px solid var(--bi-primary); background: var(--bi-primary-soft); }
 td.saved { background: var(--bi-success-soft) !important; transition: background .4s; }
+/* Row whose stitches were just corrected: stays green until the page is reloaded. */
+.row-updated > td { background: var(--bi-updated-row) !important; box-shadow: inset 0 0 0 9999px var(--bi-updated-row) !important; }
+.row-updated > td:first-child { box-shadow: inset 3px 0 0 var(--bi-success), inset 0 0 0 9999px var(--bi-updated-row) !important; }
 
 /* Pagination */
 .card-pager { padding: .85rem 1.25rem; border-top: 1px solid var(--bi-border); }
