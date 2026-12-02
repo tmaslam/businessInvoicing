@@ -9,10 +9,11 @@ use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 /**
- * Port of ajax-get-profit-contents.php.
- * Total profit  = paid (Archive) orders completed in the business year
- * Earned profit = total profit - expenses of that year
+ * Port of ajax-get-profit-contents.php — same formula as the legacy app:
+ * Total profit  = paid (Archive) orders completed on/after 1 Jan of the selected year
+ * Earned profit = total profit - expenses on/after that date
  * Owner share   = 30% of earned profit, employees share the remaining 70%.
+ * (Like the legacy page there is no end date: "2025" means 1 Jan 2025 until today.)
  */
 class ProfitController extends Controller
 {
@@ -22,15 +23,14 @@ class ProfitController extends Controller
         $year = max(2010, min($year, now()->year + 1));
 
         $from = Carbon::create($year)->startOfYear();
-        $to = $from->copy()->endOfYear();
 
         $totalProfit = (float) Order::query()
             ->where('Order_Status', config('binvoice.order_status.archive'))
-            ->whereBetween('Completed_Date', [$from, $to])
+            ->where('Completed_Date', '>=', $from)
             ->sum('Order_Price');
 
         $totalExpense = (float) Expense::active()
-            ->whereBetween('Expense_Month', [$from, $to])
+            ->where('Expense_Month', '>=', $from)
             ->sum('Amount');
 
         $earned = $totalProfit - $totalExpense;

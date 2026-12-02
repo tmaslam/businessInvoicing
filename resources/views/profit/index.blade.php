@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Profit distribution')
-@section('subtitle', 'Business year 1 Jan – 31 Dec '.$year.'. Profit counts orders marked as paid.')
+@section('subtitle', 'From 1 Jan '.$year.' until today (same as the old system). Profit counts orders marked as paid.')
 @section('actions')
     <form method="GET" class="d-flex align-items-center gap-2">
         <label class="small text-muted text-nowrap" for="year">Business year</label>
@@ -23,7 +23,7 @@
     <div class="card-header"><h2 class="card-title">Distribution</h2></div>
     <div class="card-body">
         @if($totalProfit == 0)
-            <x-empty icon="bi-pie-chart" title="No paid orders in {{ $year }}">Mark a customer's orders as paid from the Customers page to see the distribution.</x-empty>
+            <x-empty icon="bi-pie-chart" title="No paid orders since 1 Jan {{ $year }}">Mark a customer's orders as paid from the Customers page to see the distribution.</x-empty>
         @else
             <div class="row g-4 align-items-center">
                 <div class="col-md-5"><div class="chart-box" style="height:260px"><canvas id="split"></canvas></div></div>
